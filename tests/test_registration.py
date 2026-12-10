@@ -1,3 +1,5 @@
+import uuid
+
 from pages.registration_page import RegistrationPage
 
 VALID_EMAIL = "manuel_0073@gmail.com"
@@ -9,7 +11,7 @@ def test_registration_success(driver):
     registration_page = RegistrationPage(driver)
 
     registration_page.open_registration_form()
-    registration_page.fill_email(VALID_EMAIL)
+    registration_page.fill_email(f"manuel_{uuid.uuid4().hex[:8]}@gmail.com")
     registration_page.fill_password(VALID_PASSWORD)
     registration_page.submit_registration()
 

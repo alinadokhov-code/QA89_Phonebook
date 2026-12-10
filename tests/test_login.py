@@ -1,3 +1,5 @@
+import uuid
+
 from pages.login_page import LoginPage
 
 VALID_EMAIL = "manuel@gmail.com"
@@ -41,7 +43,7 @@ def test_login_with_unregistered_user(driver):
     login_page = LoginPage(driver)
 
     login_page.open_login_form()
-    login_page.fill_email("kristitomash_000@gmail.com")
+    login_page.fill_email(f"unregistered_{uuid.uuid4().hex[:8]}@gmail.com")
     login_page.fill_password(VALID_PASSWORD)
     login_page.submit_login()
 

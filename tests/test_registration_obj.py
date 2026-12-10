@@ -37,8 +37,8 @@ def test_registration_with_invalid_password(driver):
     registration_page = RegistrationPage(driver)
 
     user = User(
-        "manuel65@gmail.com",
-        "Manuel1234!"
+        f"manuel_{uuid.uuid4().hex[:8]}@gmail.com",
+        "Ma1234"
     )
     registration_page.open_registration_form()
     registration_page.fill_email(user.username)
